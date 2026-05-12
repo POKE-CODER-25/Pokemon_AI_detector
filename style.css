@@ -1,0 +1,262 @@
+:root {
+  --ink: #172033;
+  --paper: #fffaf0;
+  --blue: #2f80ed;
+  --red: #ff4d5a;
+  --yellow: #ffd84d;
+  --green: #34c27a;
+  --panel: rgba(255, 255, 255, 0.88);
+  --shadow: 0 24px 60px rgba(23, 32, 51, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Fredoka", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 216, 77, 0.45), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(47, 128, 237, 0.24), transparent 30%),
+    linear-gradient(135deg, #fff6d8 0%, #e7f7ff 46%, #ffe4e7 100%);
+}
+
+.app {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0;
+}
+
+.hero {
+  min-height: 260px;
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  align-items: center;
+  gap: 28px;
+}
+
+.eyebrow {
+  width: fit-content;
+  margin: 0 0 14px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+h1 {
+  margin: 0;
+  max-width: 760px;
+  font-size: clamp(2.5rem, 8vw, 5.75rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-shadow: 4px 4px 0 rgba(255, 216, 77, 0.95);
+}
+
+.intro {
+  max-width: 620px;
+  margin: 22px 0 0;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.pokeball {
+  position: relative;
+  width: 190px;
+  aspect-ratio: 1;
+  justify-self: end;
+  border: 8px solid var(--ink);
+  border-radius: 50%;
+  background:
+    linear-gradient(to bottom, var(--red) 0 45%, var(--ink) 45% 55%, white 55% 100%);
+  box-shadow: var(--shadow);
+  animation: float 3s ease-in-out infinite;
+}
+
+.pokeball span {
+  position: absolute;
+  inset: 50%;
+  width: 58px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 7px solid var(--ink);
+  border-radius: 50%;
+  background: white;
+}
+
+.detector {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr);
+  gap: 22px;
+}
+
+.upload-panel,
+.result-panel {
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 8px 8px 0 rgba(23, 32, 51, 0.92);
+}
+
+.upload-panel {
+  padding: 18px;
+}
+
+.upload-box {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 28px;
+  border: 3px dashed var(--blue);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.76);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.upload-box:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+}
+
+.upload-box input {
+  display: none;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.upload-box strong {
+  font-size: 1.35rem;
+}
+
+.upload-box small {
+  color: #5d677c;
+  font-size: 0.95rem;
+}
+
+.preview-image {
+  display: none;
+  width: 100%;
+  max-height: 360px;
+  margin-top: 18px;
+  object-fit: contain;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.result-panel {
+  padding: 28px;
+}
+
+.status {
+  display: inline-flex;
+  margin: 0 0 18px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #e8f2ff;
+  color: #1c5db8;
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.confidence {
+  min-height: 30px;
+  margin: 14px 0 24px;
+  font-size: 1.15rem;
+}
+
+.prediction-list {
+  display: grid;
+  gap: 14px;
+}
+
+.prediction-row {
+  display: grid;
+  gap: 8px;
+}
+
+.prediction-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.bar {
+  height: 18px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--yellow), var(--red), var(--blue));
+  transition: width 280ms ease;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .app {
+    width: min(100% - 22px, 1080px);
+    padding: 22px 0;
+  }
+
+  .hero,
+  .detector {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .pokeball {
+    width: 132px;
+    justify-self: start;
+  }
+
+  .upload-panel,
+  .result-panel {
+    box-shadow: 5px 5px 0 rgba(23, 32, 51, 0.92);
+  }
+}

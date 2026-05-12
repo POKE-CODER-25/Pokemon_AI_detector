@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon AI Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Teachable Machine Project</p>
+        <h1>Pokemon AI Detector</h1>
+        <p class="intro">
+          Upload a Pokemon image and let your trained model guess whether it is
+          Pikachu, Charmander, or Squirtle.
+        </p>
+      </div>
+
+      <div class="pokeball" aria-hidden="true">
+        <span></span>
+      </div>
+    </section>
+
+    <section class="detector" aria-label="Pokemon image detector">
+      <div class="upload-panel">
+        <label class="upload-box" for="imageInput">
+          <input id="imageInput" type="file" accept="image/*">
+          <span class="upload-icon">+</span>
+          <strong>Choose Pokemon Image</strong>
+          <small>PNG, JPG, or WEBP works best</small>
+        </label>
+
+        <img id="previewImage" class="preview-image" alt="Uploaded Pokemon preview">
+      </div>
+
+      <div class="result-panel">
+        <p class="status" id="statusText">Loading model...</p>
+        <h2 id="topPrediction">Waiting for an image</h2>
+        <p id="confidenceText" class="confidence">Prediction will appear here.</p>
+
+        <div class="prediction-list" id="predictionList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="libs/tf.min.js"></script>
+  <script src="libs/teachablemachine-image.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
